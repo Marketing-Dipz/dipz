@@ -3,7 +3,7 @@ import type { Photo } from "@/components/ui/Media";
 // Contenido del sitio desde Sanity (proyecto jsqssfsb, dataset production, editor en
 // https://dipz.sanity.studio). El dataset es público: solo se lee lo publicado y no hace falta token.
 //
-// Todo el contenido se pide en una sola consulta y se guarda en caché con el perfil "minutes": lo
+// Todo el contenido se pide en una sola consulta y se guarda en caché 60 segundos (ISR): lo
 // que se publica en el Studio aparece en el sitio en uno o dos minutos, sin hacer deploy.
 //
 // SANITY_API_URL y NEXT_PUBLIC_SANITY_CDN solo se usan para pruebas locales con un servidor falso.

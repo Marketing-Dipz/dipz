@@ -1,0 +1,21 @@
+// Worker de Cloudflare que sirve el sitio (OpenNext). Cloudflare lo construye y publica solo
+// en cada merge a main (Workers Builds). Plan Workers Free.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "main": ".open-next/worker.js",
+  // Debe coincidir con el nombre del Worker en el panel de Cloudflare.
+  "name": "dipz",
+  "compatibility_date": "2025-10-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  // El propio Worker, para regenerar en segundo plano las páginas vencidas.
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "dipz" }],
+  // Caché de páginas (ISR). Namespace KV "dipz-cache" creado en el panel de Cloudflare.
+  "kv_namespaces": [{ "binding": "NEXT_INC_CACHE_KV", "id": "PENDIENTE_ID_KV" }],
+  // Optimización de las fotos locales de /public (las de Sanity las optimiza su propio CDN).
+  "images": { "binding": "IMAGES" },
+  "observability": { "enabled": true }
+}
