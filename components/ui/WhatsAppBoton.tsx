@@ -50,14 +50,16 @@ export function WhatsAppBoton({ whatsapp }: { whatsapp: Config["whatsapp"] }) {
   }, [open]);
 
   return (
-    <div ref={root} className="fixed right-4 bottom-4 z-30 flex flex-col items-end gap-4 md:right-6 md:bottom-6">
+    // El contenedor no recibe clics (pointer-events-none): solo el botón y el chat abierto. Si no, su caja
+    // invisible tapa lo que hay detrás en la esquina inferior derecha.
+    <div ref={root} className="pointer-events-none fixed right-4 bottom-4 z-30 flex flex-col items-end gap-4 md:right-6 md:bottom-6">
       {/* Paso 1: chat pequeño que crece desde el botón */}
       <div
         id="whatsapp-chat"
         role="dialog"
         aria-label="Chat de WhatsApp con DIPZ"
         aria-hidden={!open}
-        className={`w-[min(340px,calc(100vw-32px))] origin-bottom-right overflow-hidden rounded-2xl bg-whatsapp-chat font-sans text-negro-profundo shadow-[0_12px_40px_rgb(25_25_24/0.25)] transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none ${open ? "translate-y-0 scale-100 opacity-100" : "pointer-events-none translate-y-3 scale-95 opacity-0"}`}
+        className={`w-[min(340px,calc(100vw-32px))] origin-bottom-right overflow-hidden rounded-2xl bg-whatsapp-chat font-sans text-negro-profundo shadow-[0_12px_40px_rgb(25_25_24/0.25)] transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none ${open ? "pointer-events-auto translate-y-0 scale-100 opacity-100" : "pointer-events-none translate-y-3 scale-95 opacity-0"}`}
       >
         <div className="flex items-center gap-3 bg-whatsapp-dark px-4 py-3 text-blanco-calido">
           <span className="grid size-10 shrink-0 place-items-center rounded-full bg-blanco-calido">
@@ -120,7 +122,7 @@ export function WhatsAppBoton({ whatsapp }: { whatsapp: Config["whatsapp"] }) {
         aria-expanded={open}
         aria-controls="whatsapp-chat"
         aria-label={open ? "Cerrar chat de WhatsApp" : "Escríbenos por WhatsApp"}
-        className="relative grid size-14 place-items-center rounded-full bg-whatsapp text-blanco-calido shadow-[0_6px_20px_rgb(25_25_24/0.25)] transition-transform duration-300 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-whatsapp-dark md:size-16"
+        className="pointer-events-auto relative grid size-14 place-items-center rounded-full bg-whatsapp text-blanco-calido shadow-[0_6px_20px_rgb(25_25_24/0.25)] transition-transform duration-300 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-whatsapp-dark md:size-16"
       >
         <span className={`absolute transition-[opacity,transform] duration-300 ${open ? "scale-50 rotate-90 opacity-0" : "opacity-100"}`}>
           <WhatsAppGlyph className="size-7 md:size-8" />
