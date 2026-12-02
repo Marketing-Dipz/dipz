@@ -14,7 +14,7 @@
   // El propio Worker, para regenerar en segundo plano las páginas vencidas.
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "dipz" }],
   // Caché de páginas (ISR). Namespace KV "dipz-cache" creado en el panel de Cloudflare.
-  "kv_namespaces": [{ "binding": "NEXT_INC_CACHE_KV", "id": "PENDIENTE_ID_KV" }],
+  "kv_namespaces": [{ "binding": "NEXT_INC_CACHE_KV", "id": "773d39993b6344b6a2e75731dbfb49ef" }],
   // Optimización de las fotos locales de /public (las de Sanity las optimiza su propio CDN).
   "images": { "binding": "IMAGES" },
   "observability": { "enabled": true }
