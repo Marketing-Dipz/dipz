@@ -99,6 +99,27 @@ export const desarrollo = defineType({
     parrafo("text", "Texto", { group: "ficha" } as never),
     defineField({ name: "facts", title: "Datos (Concepto)", type: "array", group: "ficha", of: [{ type: "dato" }] }),
     defineField({ ...dibujo, group: "ficha" }),
+    defineField({
+      name: "sitioWeb",
+      title: "Sitio web del desarrollo",
+      type: "object",
+      group: "ficha",
+      description: "Botón en la portada de la página del desarrollo. Se abre en otra pestaña.",
+      fields: [
+        defineField({
+          name: "url",
+          title: "Enlace",
+          type: "url",
+          description: "Vacío: se usa el sitio oficial (piamont.living, copelia.mx o amelia.living).",
+        }),
+        defineField({
+          name: "label",
+          title: "Texto del botón",
+          type: "string",
+          description: "Vacío: “Visitar sitio de (nombre)”.",
+        }),
+      ],
+    }),
 
     foto("heroPhoto", "Foto de portada", { group: "fotos" } as never),
     foto("cover", "Foto de tarjeta (índice de desarrollos)", { group: "fotos" } as never),

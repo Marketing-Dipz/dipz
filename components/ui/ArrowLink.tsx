@@ -29,17 +29,22 @@ export function ArrowLink({
   href,
   variant = "primary",
   className = "",
+  external = false,
   children,
 }: {
   href: string;
   variant?: Variant;
   className?: string;
+  // Abre en otra pestaña (sitios externos).
+  external?: boolean;
   children: ReactNode;
 }) {
+  const ext = external ? { target: "_blank", rel: "noopener noreferrer" } : {};
   if (variant === "text") {
     return (
       <a
         href={href}
+        {...ext}
         className={`group inline-flex items-center gap-3 type-label focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus ${className}`}
       >
         <span className="border-b border-current pb-0.5">{children}</span>
@@ -52,6 +57,7 @@ export function ArrowLink({
   return (
     <a
       href={href}
+      {...ext}
       className={`group inline-flex items-center gap-4 rounded-pill py-2 pr-2 pl-6 type-label transition-colors duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus ${shells[variant]} ${className}`}
     >
       {children}

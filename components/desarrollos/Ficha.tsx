@@ -47,9 +47,18 @@ export function FichaHero({ p }: { p: Proyecto }) {
         <Reveal as="h1" delay={0.1} className="mt-6 type-display-xl">
           {p.name}
         </Reveal>
-        <Reveal as="p" delay={0.2} className="mt-4 type-body-lg text-arena">
-          {p.location}
-        </Reveal>
+        <div className="mt-4 flex flex-col gap-8 md:flex-row md:items-end md:justify-between md:gap-6">
+          <Reveal as="p" delay={0.2} className="type-body-lg text-arena">
+            {p.location}
+          </Reveal>
+          {p.sitioWeb.url && (
+            <Reveal delay={0.25} className="shrink-0">
+              <ArrowLink href={p.sitioWeb.url} variant="light" external>
+                {p.sitioWeb.label}
+              </ArrowLink>
+            </Reveal>
+          )}
+        </div>
 
         {/* Ficha rápida en barra, en cuartos */}
         <Reveal delay={0.3}>

@@ -140,6 +140,8 @@ export type Proyecto = {
   amenidadesTotal: number;
   cercanos: string[];
   mapa: { url?: string; lat?: number; lng?: number };
+  // Botón al sitio propio del desarrollo (se abre en otra pestaña).
+  sitioWeb: { url?: string; label: string };
   mostrarTipologias?: boolean;
   tipologias: Tipologia[];
   // Tarjeta del proyecto en la sección Desarrollos del inicio.
@@ -174,6 +176,12 @@ function aBloques(body: BloqueSanity[] = []): Block[] {
 export const POR_CONFIRMAR = "Por confirmar";
 // Correo de contacto si en Sanity el campo está vacío.
 export const CORREO_CONTACTO = "contacto@dipz.mx";
+// Sitio propio de cada desarrollo si en Sanity el campo está vacío.
+export const SITIOS_DESARROLLO: Record<string, string> = {
+  piamont: "https://piamont.living/",
+  copelia: "https://copelia.mx/",
+  "amelia-santa-lucia": "https://amelia.living/",
+};
 
 export type Entrada = {
   slug: string;
@@ -290,6 +298,10 @@ export function normalizar(c: Crudo): Sitio {
         cercanos: p.cercanos ?? [],
         tipologias: p.tipologias ?? [],
         mapa: p.mapa ?? {},
+        sitioWeb: {
+          url: p.sitioWeb?.url || SITIOS_DESARROLLO[d.slug.current],
+          label: p.sitioWeb?.label || `Visitar sitio de ${p.name}`,
+        },
         seo: p.seo ?? {},
       };
     }),
